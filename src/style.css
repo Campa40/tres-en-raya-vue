@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #101827;
+  color: #f8fafc;
+}
+
+button {
+  font-family: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.game-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border-radius: 24px;
+  background: #172033;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 42px;
+}
+
+.subtitle {
+  margin: 8px 0 24px;
+  color: #cbd5e1;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.scoreboard div {
+  padding: 14px;
+  border-radius: 16px;
+  background: #22304a;
+}
+
+.scoreboard span {
+  display: block;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.scoreboard strong {
+  font-size: 28px;
+}
+
+.message {
+  min-height: 28px;
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.message.finished {
+  color: #facc15;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 auto 24px;
+  max-width: 360px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 18px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 56px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.cell:hover:not(:disabled) {
+  transform: scale(1.04);
+  background: #f8fafc;
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+.cell.x {
+  color: #2563eb;
+}
+
+.cell.o {
+  color: #dc2626;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.secondary-button {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+@media (max-width: 520px) {
+  .game-card {
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .cell {
+    font-size: 44px;
+  }
+
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+}
